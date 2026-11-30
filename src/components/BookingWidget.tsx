@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Snowflake } from "lucide-react";
+import { Heart, Snowflake } from "lucide-react";
 
 const PRICE = 45.0;
 const PRICE_FROM_2027 = 50.0;
@@ -9,6 +9,9 @@ const SOLD_OUT_DATES = ["2026-07-25", "2026-09-26", "2026-10-31", "2026-12-26"];
 const TOTAL_SPOTS = 12;
 const SPOTS_LEFT: Record<string, number> = { "2026-11-28": 3 };
 const CHRISTMAS_DATES: Record<string, number> = { "2026-12-26": 50 };
+const VALENTINE_DATES = ["2027-02-14"];
+// Fechas que no caen en el último sábado: sábado original → fecha real
+const MOVED_DATES: Record<string, string> = { "2027-02-27": "2027-02-14" };
 
 function toISODate(date: Date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -28,6 +31,10 @@ function spotsLeftText(n: number) {
 
 function isChristmas(date: Date | null) {
   return date !== null && toISODate(date) in CHRISTMAS_DATES;
+}
+
+function isValentine(date: Date | null) {
+  return date !== null && VALENTINE_DATES.includes(toISODate(date));
 }
 
 function priceFor(date: Date | null) {
@@ -100,7 +107,9 @@ function getLastSaturdays(monthsAhead = 5) {
     const d = new Date(now.getFullYear(), now.getMonth() + i + 1, 0);
     const daysBack = (d.getDay() - 6 + 7) % 7;
     d.setDate(d.getDate() - daysBack);
-    if (d >= now && !CLOSED_MONTHS.includes(d.getMonth())) dates.push(new Date(d));
+    const moved = MOVED_DATES[toISODate(d)];
+    const date = moved ? new Date(`${moved}T00:00:00`) : d;
+    if (date >= now && !CLOSED_MONTHS.includes(date.getMonth())) dates.push(date);
   }
 
   return dates;
@@ -161,6 +170,7 @@ export default function BookingWidget() {
               selectedDate && date.toDateString() === selectedDate.toDateString();
             const soldOut = isSoldOut(date);
             const christmas = isChristmas(date);
+            const valentine = isValentine(date);
             const left = spotsLeft(date);
             return (
               <button
@@ -174,6 +184,10 @@ export default function BookingWidget() {
                     ? `bg-[#C62828] text-white border-[#C62828] hover:bg-[#B71C1C] ${
                         isSelected ? "ring-2 ring-offset-2 ring-[#C8973D] shadow-md" : ""
                       }`
+                    : valentine
+                    ? `bg-[#D6336C] text-white border-[#D6336C] hover:bg-[#C2255C] ${
+                        isSelected ? "ring-2 ring-offset-2 ring-[#F783AC] shadow-md" : ""
+                      }`
                     : isSelected
                     ? "bg-[#7A52A0] text-white border-[#7A52A0] shadow-md"
                     : left !== null
@@ -184,12 +198,23 @@ export default function BookingWidget() {
                 {christmas && (
                   <SantaHat className="absolute -top-3.5 -left-2.5 w-7 h-7 -rotate-[18deg] drop-shadow-sm" />
                 )}
+                {valentine && !soldOut && (
+                  <span aria-hidden="true">
+                    <Heart className="absolute -top-3 -left-2 w-6 h-6 -rotate-[18deg] fill-[#FF4D79] text-white drop-shadow-sm" />
+                    <Heart className="absolute -top-2 -right-1 w-4 h-4 rotate-[20deg] fill-[#F783AC] text-white drop-shadow-sm" />
+                  </span>
+                )}
                 {soldOut ? (
                   `${formatShort(date)} · Agotado`
                 ) : christmas ? (
                   <span className="inline-flex items-center gap-1">
                     {formatShort(date)}
                     <Snowflake size={11} aria-hidden="true" />
+                  </span>
+                ) : valentine ? (
+                  <span className="inline-flex items-center gap-1">
+                    {formatShort(date)} · San Valentín
+                    <Heart size={11} className="fill-current" aria-hidden="true" />
                   </span>
                 ) : left !== null ? (
                   <span className="inline-flex items-center gap-1.5">
@@ -226,11 +251,16 @@ export default function BookingWidget() {
           </span>
           <span
             className={`text-xs ${
-              isChristmas(selectedDate) ? "text-[#C62828] font-semibold" : "text-[#7A6585]"
+              isChristmas(selectedDate)
+                ? "text-[#C62828] font-semibold"
+                : isValentine(selectedDate)
+                ? "text-[#D6336C] font-semibold"
+                : "text-[#7A6585]"
             }`}
           >
             {priceFor(selectedDate)}€/pers
             {isChristmas(selectedDate) && " · Especial Navidad"}
+            {isValentine(selectedDate) && " · Especial San Valentín ♥"}
           </span>
         </div>
         <button
