@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Heart, Snowflake } from "lucide-react";
+import { Heart, Info, Snowflake } from "lucide-react";
 
 const PRICE = 45.0;
 const PRICE_FROM_2027 = 50.0;
@@ -141,7 +141,7 @@ export default function BookingWidget() {
 
   const handleWhatsApp = () => {
     const dateStr = selectedDate ? formatFull(selectedDate) : "próximo taller";
-    const mensaje = `Hola! Me gustaría reservar ${qty} plaza${qty > 1 ? "s" : ""} para el taller de sushi del ${dateStr}. ¿Hay disponibilidad?`;
+    const mensaje = `Hola! Me gustaría reservar ${qty} plaza${qty > 1 ? "s" : ""} para el taller de sushi del ${dateStr}. ¿Hay disponibilidad? Entiendo que con menos de 5 días de antelación no hay devoluciones ni cambios de fecha.`;
     window.open(`https://wa.me/34674969177?text=${encodeURIComponent(mensaje)}`, "_blank");
   };
 
@@ -275,11 +275,19 @@ export default function BookingWidget() {
 
       <div className="border-t border-[#E8D9F5] my-4" />
 
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex justify-between items-center mb-3">
         <span className="text-[#7A6585] font-medium text-sm">Total</span>
         <span className="font-display text-4xl font-semibold text-[#1C0F2E]">
           €{(priceFor(selectedDate) * qty).toFixed(2)}
         </span>
+      </div>
+
+      <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#C8973D]/50 bg-[#C8973D]/10 px-3.5 py-3">
+        <Info size={16} className="mt-0.5 shrink-0 text-[#8A6420]" aria-hidden="true" />
+        <p className="text-xs leading-relaxed text-[#1C0F2E]">
+          <strong>Cambios y devoluciones solo hasta 5 días antes.</strong> Después de ese plazo no se
+          devuelve el dinero ni se cambia la fecha.
+        </p>
       </div>
 
       <button
@@ -294,6 +302,9 @@ export default function BookingWidget() {
 
       <p className="text-[10px] text-center text-[#7A6585] mt-4 italic">
         Pago por Bizum al confirmar · Sin comisiones
+      </p>
+      <p className="text-[11px] text-center text-[#1C0F2E] mt-2 font-semibold">
+        Al reservar aceptas: menos de 5 días = sin reembolso ni cambio de fecha.
       </p>
     </div>
   );

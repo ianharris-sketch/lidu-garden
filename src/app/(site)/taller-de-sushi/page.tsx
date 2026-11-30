@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import BookingWidget from "@/components/BookingWidget";
 import Testimonials from "@/components/Testimonials";
-import { Check, MapPin } from "lucide-react";
+import { Check, Info, MapPin } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Taller de Sushi · LiDu Garden · Alicante",
@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     q: "¿Política de cancelación?",
-    a: "Las reservas pueden modificarse o cancelarse con al menos 5 días de antelación para un reembolso completo.",
+    a: "Puedes cambiar de fecha o cancelar con reembolso completo avisando al menos 5 días antes del taller. Con menos de 5 días de antelación no se realizan devoluciones ni cambios de fecha, porque las plazas son limitadas y el producto se compra fresco para cada asistente.",
   },
 ];
 
@@ -218,6 +218,18 @@ export default function TallerSushiPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+
+            <div className="flex items-start gap-3 border-2 border-[#C8973D]/50 bg-[#C8973D]/10 p-5 rounded-2xl mb-8">
+              <Info size={20} className="text-[#8A6420] mt-0.5 shrink-0" aria-hidden="true" />
+              <div>
+                <h3 className="font-semibold text-[#1C0F2E] mb-1">Importante antes de reservar</h3>
+                <p className="text-sm text-[#1C0F2E] leading-relaxed">
+                  Tienes <strong>hasta 5 días antes del taller</strong> para cambiar de fecha o pedir la
+                  devolución. Pasado ese plazo tu plaza queda confirmada:{" "}
+                  <strong>no hay reembolso ni cambio de fecha</strong>.
+                </p>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-sm font-medium text-[#1C0F2E]">
