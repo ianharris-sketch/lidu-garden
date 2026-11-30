@@ -285,8 +285,8 @@ export default function BookingWidget() {
       <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[#C8973D]/50 bg-[#C8973D]/10 px-3.5 py-3">
         <Info size={16} className="mt-0.5 shrink-0 text-[#8A6420]" aria-hidden="true" />
         <p className="text-xs leading-relaxed text-[#1C0F2E]">
-          <strong>Cambios y devoluciones solo hasta 5 días antes.</strong> Después de ese plazo no se
-          devuelve el dinero ni se cambia la fecha.
+          Puedes <strong>cambiar de fecha o pedir la devolución hasta 5 días antes</strong>. Después
+          no es posible.
         </p>
       </div>
 
@@ -302,9 +302,6 @@ export default function BookingWidget() {
 
       <p className="text-[10px] text-center text-[#7A6585] mt-4 italic">
         Pago por Bizum al confirmar · Sin comisiones
-      </p>
-      <p className="text-[11px] text-center text-[#1C0F2E] mt-2 font-semibold">
-        Al reservar aceptas: menos de 5 días = sin reembolso ni cambio de fecha.
       </p>
     </div>
   );
