@@ -5,7 +5,7 @@ import { Heart, Info, Snowflake } from "lucide-react";
 
 const PRICE = 45.0;
 const PRICE_FROM_2027 = 50.0;
-const SOLD_OUT_DATES = ["2026-07-25", "2026-09-26", "2026-10-31", "2026-12-26"];
+const SOLD_OUT_DATES = ["2026-07-25", "2026-09-26", "2026-10-31", "2026-12-26", "2027-01-30"];
 const TOTAL_SPOTS = 12;
 const SPOTS_LEFT: Record<string, number> = { "2026-11-28": 3 };
 const CHRISTMAS_DATES: Record<string, number> = { "2026-12-26": 50 };
