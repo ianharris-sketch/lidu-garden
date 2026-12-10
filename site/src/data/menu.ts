@@ -109,15 +109,14 @@ export const PLATOS: Plato[] = [
   { id: 'pes008', nombreEs: 'Langostino Salteado con Bambú y Setas Chinas', nombreZh: '双冬虾',       precio: 13.95, foto: '', ingredientes: [], categoria: 'pescado', descripcion: '', alergenos: [2,6] },
 
   // ── Pato ─────────────────────────────────────────────────────────────────
-  { id: 'pat001', nombreEs: 'Pato Laqueado Peking (entero)',                 nombreZh: '全鸭',         precio: 69.00, foto: '', ingredientes: [], categoria: 'pato', descripcion: 'Crujiente de piel, carne de pato, consomé de pato', alergenos: [1] },
-  { id: 'pat002', nombreEs: '1/2 Pato Laqueado Peking',                     nombreZh: '半鸭',         precio: 36.00, foto: '', ingredientes: [], categoria: 'pato', descripcion: 'Crujiente de piel, carne de pato, consomé de pato', alergenos: [1] },
   { id: 'pat003', nombreEs: 'Ración Pato Laqueado Peking',                  nombreZh: '北京鸭',       precio: 18.50, foto: '/fotos/pat003.jpg', ingredientes: [], categoria: 'pato', descripcion: '', alergenos: [1] },
-  { id: 'pat004', nombreEs: 'Ración Pato Laqueado Peking (1/2 porción)',    nombreZh: '北京鸭半份',   precio: 16.95, foto: '', ingredientes: [], categoria: 'pato', descripcion: '', alergenos: [1,11] },
   { id: 'pat005', nombreEs: 'Pato Asado estilo Osaka',                      nombreZh: '大阪鸭',       precio: 13.95, foto: '', ingredientes: [], categoria: 'pato', descripcion: '', alergenos: [1] },
   { id: 'pat006', nombreEs: 'Pato Asado estilo Cantón',                     nombreZh: '广东鸭',       precio: 14.50, foto: '/fotos/pat006.jpg', ingredientes: [], categoria: 'pato', descripcion: '', alergenos: [1] },
   { id: 'pat007', nombreEs: 'Pato Asado con Salsa de Naranja',              nombreZh: '桔汁鸭',       precio: 16.95, foto: '/fotos/pat007.jpg', ingredientes: [], categoria: 'pato', descripcion: '', alergenos: [1] },
   { id: 'pat008', nombreEs: 'Pato Salteado con Piña y Salsa de Curry Rojo', nombreZh: '咖喱菠萝鸭',  precio: 15.50, foto: '', ingredientes: [], categoria: 'pato', descripcion: '', alergenos: [] },
   { id: 'pat009', nombreEs: 'Pato Asado con Salsa de Ciruela y Jengibre',   nombreZh: '苏梅鸭',       precio: 18.95, foto: '/fotos/pat009.jpg', ingredientes: [], categoria: 'pato', descripcion: '', alergenos: [1,6] },
+  { id: 'pat002', nombreEs: '1/2 Pato Laqueado Peking',                     nombreZh: '半鸭',         precio: 36.00, foto: '', ingredientes: [], categoria: 'pato', descripcion: 'Crujiente de piel, carne de pato, consomé de pato', alergenos: [1] },
+  { id: 'pat001', nombreEs: 'Pato Laqueado Peking (entero)',                 nombreZh: '全鸭',         precio: 69.00, foto: '', ingredientes: [], categoria: 'pato', descripcion: 'Crujiente de piel, carne de pato, consomé de pato', alergenos: [1] },
 
   // ── Pollo ─────────────────────────────────────────────────────────────────
   { id: 'pol001', nombreEs: 'Tiras de Pollo Almendrado',                    nombreZh: '杏仁鸡白',     precio:  8.50, foto: '', ingredientes: [], categoria: 'pollo', descripcion: '', alergenos: [1,8] },
