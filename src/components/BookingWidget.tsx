@@ -5,9 +5,9 @@ import { Heart, Info, Snowflake } from "lucide-react";
 
 const PRICE = 45.0;
 const PRICE_FROM_2027 = 50.0;
-const SOLD_OUT_DATES = ["2026-07-25", "2026-09-26", "2026-10-31", "2026-12-26", "2027-01-30"];
+const SOLD_OUT_DATES = ["2026-07-25", "2026-09-26", "2026-10-31", "2027-01-30"];
 const TOTAL_SPOTS = 12;
-const SPOTS_LEFT: Record<string, number> = { "2026-11-28": 3 };
+const SPOTS_LEFT: Record<string, number> = { "2026-12-26": 2 };
 const CHRISTMAS_DATES: Record<string, number> = { "2026-12-26": 50 };
 const VALENTINE_DATES = ["2027-02-14"];
 // Fechas que no caen en el último sábado: sábado original → fecha real
@@ -26,7 +26,7 @@ function spotsLeft(date: Date | null) {
 }
 
 function spotsLeftText(n: number) {
-  return n === 1 ? "¡Queda 1 plaza!" : `¡Quedan ${n} plazas!`;
+  return n === 1 ? "¡Última plaza disponible!" : `¡Últimas ${n} plazas disponibles!`;
 }
 
 function isChristmas(date: Date | null) {
@@ -208,8 +208,10 @@ export default function BookingWidget() {
                   `${formatShort(date)} · Agotado`
                 ) : christmas ? (
                   <span className="inline-flex items-center gap-1">
+                    {left !== null && <PulseDot light />}
                     {formatShort(date)}
                     <Snowflake size={11} aria-hidden="true" />
+                    {left !== null && <span>· {left === 1 ? "¡Última!" : `¡Últimas ${left}!`}</span>}
                   </span>
                 ) : valentine ? (
                   <span className="inline-flex items-center gap-1">
